@@ -47,7 +47,7 @@ describe('buildCsp', () => {
     const connect = csp.split('; ').find((d) => d.startsWith('connect-src '))!;
 
     expect(connect).toBe(
-      "connect-src 'self' https://accounts.google.com https://raw.githack.com https://obix360.com https://mailer.example.vercel.app",
+      "connect-src 'self' https://accounts.google.com https://obix360.com https://mailer.example.vercel.app",
     );
   });
 
