@@ -37,10 +37,6 @@ export function buildCsp({ isDev, connectOrigins }: CspOptions): string {
       [
         "'self'",
         'https://accounts.google.com',
-        // The landing page's 3D scenes use drei's <Environment preset="studio">, which
-        // fetches its lighting map from this host at runtime. Self-host the file
-        // (<Environment files="/...">) and remove this entry to drop the dependency.
-        'https://raw.githack.com',
         ...connectOrigins.map(toOrigin),
         // Hot reload talks to the dev server over a websocket.
         ...(isDev ? ['ws:', 'http://localhost:*', 'http://127.0.0.1:*'] : []),

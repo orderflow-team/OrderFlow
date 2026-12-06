@@ -2,7 +2,8 @@
 
 import { Suspense, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, Html, Line, Sparkles } from '@react-three/drei';
+import { Html, Line, Sparkles } from '@react-three/drei';
+import { StudioEnvironment } from './studio-environment';
 import { CatmullRomCurve3, Color, Vector3, type Mesh } from 'three';
 import type { LucideIcon } from 'lucide-react';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
@@ -113,7 +114,7 @@ export function FlowPath({ nodes, activeIndex }: { nodes: FlowNodeDef[]; activeI
       <directionalLight position={[-4, -2, -3]} intensity={0.4} color="#c4b5fd" />
       <directionalLight position={[-2, -4, 5]} intensity={0.35} />
       <Suspense fallback={null}>
-        <Environment preset="studio" background={false} resolution={128} />
+        <StudioEnvironment resolution={128} />
         <Line points={linePoints} color="#cbd5e1" lineWidth={1.5} transparent opacity={0.5} />
         {nodes.map((node, i) => (
           <Node

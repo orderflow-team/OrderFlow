@@ -2,7 +2,8 @@
 
 import { Suspense, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Environment, Float, Html, OrbitControls, RoundedBox, Sparkles } from '@react-three/drei';
+import { Float, Html, OrbitControls, RoundedBox, Sparkles } from '@react-three/drei';
+import { StudioEnvironment } from './studio-environment';
 import type { Group, Mesh } from 'three';
 import { ShoppingCart, Package, Receipt, Users, type LucideIcon } from 'lucide-react';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
@@ -155,7 +156,7 @@ export function OrbitScene() {
       <pointLight position={[0, 3, 4]} intensity={0.6} color="#ffffff" />
 
       <Suspense fallback={null}>
-        <Environment preset="studio" background={false} resolution={256} />
+        <StudioEnvironment resolution={256} />
         <Hub reduced={reduced} />
         <OrbitRing reduced={reduced} />
         <Sparkles count={40} scale={5} size={2} speed={reduced ? 0 : 0.25} opacity={0.35} color="#94a3b8" />
